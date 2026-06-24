@@ -1,0 +1,18 @@
+#!/usr/bin/env bash 
+set -e
+
+chek-py(){
+for ccmd in python python3; do
+	if ! command "$ccmd" > /dev/null 2>&1; then
+		continue
+	fi
+	echo "$ccmd"
+	return 0
+done
+
+echo "No hay ninguna versión de python instalada."
+exit 1
+}
+
+$cmd = $(chek-py)
+
