@@ -17,9 +17,16 @@ exit 1
 }
 
 thanks-for-using(){
-	echo "----------- Programa Finalizado -------------"
+	printf "\n----------- Programa Finalizado -------------\n"
 	echo "¡Gracias por usar preppy! (aún en desarrollo)."
 }
+
+if ! (return 2>/dev/null);then 
+	# evitar que preppy sea usado sin source, ya que evita la creación del venv
+	echo "Preppy debe ser ejecutado con el comando source."
+	echo 'Ejemplo: "source ./preppy"'
+	exit 1
+fi
 
 cmd=$(chek-py)
 echo "${cmd^} está instalado correctamente."
@@ -36,15 +43,10 @@ mkdir src
 
 # ---- creación del venv ------
 
-read -r -p '¿Desea crear un entorno virtual?(Y/N)' vres
-if [[ ${vres,,} = "y" ]] && (return 2>/dev/null) then
-	echo "Creando entorno virtual..."
-	"$cmd" -m venv src/venv
-	echo "Entorno virtual creado."
-	source src/venv/bin/activate
-	echo "Entorno virtual activado."
-else
-	echo "Advertencia: no se creó un entorno virtual"
-	echo "Si deseas crear un entorno virtual, debes ejecutar este programa usando el comando source." 
-fi
+echo "Creando entorno virtual..."
+"$cmd" -m venv src/venv
+echo "Entorno virtual creado."
+source src/venv/bin/activate
+echo "Entorno virtual activado (escriba deactivate pare desactivarlo)."
 
+thanks-for-using 
