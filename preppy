@@ -1,5 +1,7 @@
 #!/usr/bin/env bash 
 set -e
+# set -e setea una variable "e" para que bash aborte el script en caso de un error.
+trap thanks-for-using exit
 
 chek-py(){
 for ccmd in python python3; do
@@ -14,5 +16,20 @@ echo "No hay ninguna versión de python instalada."
 exit 1
 }
 
+thanks-for-using(){
+	echo "----------- Programa Finalizado -------------"
+	echo "¡Gracias por usar preppy! (aún en desarrollo)."
+}
+
 cmd=$(chek-py)
 echo "${cmd^} está instalado correctamente."
+
+# ------ creando carpeta de trabajo y venv -------
+
+workdir=${1:-py-project}
+mkdir "$workdir" && cd "$workdir"
+
+# ----- creando archivos de utilidad ------
+
+echo "Proyecto $workdir creado con preppy, por Shandy Almonte" > README.md
+mkdir src 
