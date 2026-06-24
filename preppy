@@ -1,5 +1,6 @@
 #!/usr/bin/env bash 
-set -e
+
+trap exit ERR
 # set -e setea una variable "e" para que bash aborte el script en caso de un error.
 trap thanks-for-using exit
 
@@ -41,6 +42,19 @@ mkdir "$workdir" && cd "$workdir"
 echo "Proyecto $workdir creado con preppy, por Shandy Almonte" > README.md
 mkdir src 
 
+# ---- decisión: iniciar repo ----
+
+read -r -p '¿Inicializar repositorio de Git?(Y/N)' gitres
+if [[ "${gitres,,}" = "y" ]];then
+	git init 
+	cat > .gitignore << EOF
+venv/
+*.pycache
+*.pytest_cache
+.env
+EOF
+fi
+
 # ---- creación del venv ------
 
 echo "Creando entorno virtual..."
@@ -50,3 +64,4 @@ source src/venv/bin/activate
 echo "Entorno virtual activado (escriba deactivate pare desactivarlo)."
 
 thanks-for-using 
+
