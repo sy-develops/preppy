@@ -3,7 +3,7 @@ set -e
 
 chek-py(){
 for ccmd in python python3; do
-	if ! command "$ccmd" > /dev/null 2>&1; then
+	if ! command -v "$ccmd" > /dev/null 2>&1; then
 		continue
 	fi
 	echo "$ccmd"
@@ -14,5 +14,5 @@ echo "No hay ninguna versión de python instalada."
 exit 1
 }
 
-$cmd = $(chek-py)
-
+cmd=$(chek-py)
+echo "${cmd^} está instalado correctamente."
