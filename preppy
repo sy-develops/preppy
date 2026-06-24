@@ -24,7 +24,7 @@ thanks-for-using(){
 cmd=$(chek-py)
 echo "${cmd^} está instalado correctamente."
 
-# ------ creando carpeta de trabajo y venv -------
+# ------ creando carpetas -------
 
 workdir=${1:-py-project}
 mkdir "$workdir" && cd "$workdir"
@@ -33,3 +33,18 @@ mkdir "$workdir" && cd "$workdir"
 
 echo "Proyecto $workdir creado con preppy, por Shandy Almonte" > README.md
 mkdir src 
+
+# ---- creación del venv ------
+
+read -r -p '¿Desea crear un entorno virtual?(Y/N)' vres
+if [[ ${vres,,} = "y" ]] && (return 2>/dev/null) then
+	echo "Creando entorno virtual..."
+	"$cmd" -m venv src/venv
+	echo "Entorno virtual creado."
+	source src/venv/bin/activate
+	echo "Entorno virtual activado."
+else
+	echo "Advertencia: no se creó un entorno virtual"
+	echo "Si deseas crear un entorno virtual, debes ejecutar este programa usando el comando source." 
+fi
+
