@@ -1,36 +1,71 @@
 #!/usr/bin/env bash 
 
-trap exit ERR
-# set -e setea una variable "e" para que bash aborte el script en caso de un error.
 trap thanks-for-using exit
 
-chek-py(){
+chek-py()(
 for ccmd in python python3; do
 	if ! command -v "$ccmd" > /dev/null 2>&1; then
 		continue
 	fi
 	echo "$ccmd"
-	return 0
+	exit 1
 done
 
 echo "No hay ninguna versión de python instalada."
-exit 1
-}
+exit 0
+)
 
 thanks-for-using(){
 	printf "\n----------- Programa Finalizado -------------\n"
 	echo "¡Gracias por usar preppy! (aún en desarrollo)."
 }
 
+#--------- FUNCIONES PARA PATRONES DE DISEÑO -------
+
+# imprimir opciones para elegir el patron de diseño
+pr-design-opts(){
+	echo "¿Qué patrón de diseño quieres usar?"
+	for ((i=0; i<${#opts[@]}; i++)); do
+		echo "$i -- ${opts[$i]}"
+	done
+}
+
+# patron de diseño para modelo-repositorio-servicio-controlador
+mrsc(){
+	cd src
+	mkdir repositories models services controllers tests
+	touch main.py
+	echo "Carpetas creadas y archivos creados: "
+	ls
+	cd ..
+}
+
+eval-opt()(
+	read -r -p 'Elija el patrón de diseño: ' pattern
+	if [[ "$pattern" = '0' ]] || [[ -z "${opts[$pattern]}" ]];then
+		echo "No se eligió patrón de diseño."
+		return 1
+	fi	
+
+	"${opts[$pattern]}"
+)
+
+# -------------------- INICIO DEL PROGRAMA ----------------
+
 if ! (return 2>/dev/null);then 
 	# evitar que preppy sea usado sin source, ya que evita la creación del venv
 	echo "Preppy debe ser ejecutado con el comando source."
 	echo 'Ejemplo: "source ./preppy"'
-	exit 1
+	exit 1 
 fi
 
 cmd=$(chek-py)
 echo "${cmd^} está instalado correctamente."
+
+# ------ declarando las opciones para los patrones ------
+
+declare -a opts
+opts+=([0]="ninguno" [1]="mrsc")
 
 # ------ creando carpetas -------
 
@@ -41,6 +76,11 @@ mkdir "$workdir" && cd "$workdir"
 
 echo "Proyecto $workdir creado con preppy, por Shandy Almonte" > README.md
 mkdir src 
+
+# ------ imprimiendo opciones para el patron de diseño ------
+
+pr-design-opts 
+eval-opt
 
 # ---- decisión: iniciar repo ----
 
