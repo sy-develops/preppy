@@ -103,5 +103,27 @@ echo "Entorno virtual creado."
 source src/venv/bin/activate
 echo "Entorno virtual activado (escriba deactivate pare desactivarlo)."
 
-thanks-for-using 
 
+# ---- install dependencies -----
+
+while :;do
+	read -r -p "¿Desea instalar alguna dependencia?(Y/N)" inres
+	if [[ "${inres,,}" = y ]]; then 
+		read -r -p "Ingrese el nombre de su dependencia: " dep
+		pip install "$dep" > /dev/null 2>&1
+
+		if [[ $? != 0 ]]; then
+			echo "No se pudo instalar $dep."
+			continue
+		fi
+
+		echo "La instalación de la dependecia $dep fue exitosa."
+		pip freeze > src/requirements.txt
+		echo "Dependencias enlistadas en src/requirement.txt"
+
+		continue
+	fi
+	break
+done
+
+thanks-for-using 
